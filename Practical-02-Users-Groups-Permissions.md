@@ -1,4 +1,4 @@
-:::writing{variant="document" id="73519"}
+
 # Practical 02: Linux Users, Groups and File Permissions
 
 ## 1. Aim
