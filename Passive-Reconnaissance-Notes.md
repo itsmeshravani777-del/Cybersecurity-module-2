@@ -631,3 +631,441 @@ This practical provided an understanding of passive reconnaissance and its impor
 The use of WHOIS helped explain domain registration information, while NSLOOKUP, DIG and HOST demonstrated how different DNS records can be queried. The practical also introduced output redirection, text searching and file verification, which are useful Linux skills for organizing investigation results.
 
 Overall, the practical established a foundation for further reconnaissance activities and helped distinguish passive information gathering from active reconnaissance. These skills are useful during the initial stages of an authorized cybersecurity assessment.
+
+----------------------------------------------------------------------------------------------
+
+# Practical 03: Passive Reconnaissance – Step-by-Step Execution
+
+## Step 1: Open Ubuntu Terminal
+
+Open the Ubuntu terminal and check the current user.
+
+```bash
+whoami
+```
+
+**Explanation:**
+- `whoami` displays the currently logged-in Linux username.
+- It confirms which account is executing the commands.
+
+## Step 2: Navigate to the Cybersecurity Repository
+
+```bash
+cd ~/Cybersecurity
+```
+
+**Explanation:**
+- `cd` changes the current directory.
+- `~` represents the home directory.
+- `Cybersecurity` is the project repository folder.
+
+Verify the current location:
+
+```bash
+pwd
+```
+
+**Expected Output:**
+
+```text
+/home/shravani/Cybersecurity
+```
+
+## Step 3: Create the Passive Reconnaissance Directory
+
+```bash
+mkdir -p Reconnaissance/Passive-Recon
+```
+
+**Explanation:**
+- `mkdir` creates directories.
+- `-p` creates parent directories if they do not exist.
+- `Reconnaissance/Passive-Recon` defines the directory structure.
+
+Enter the directory:
+
+```bash
+cd Reconnaissance/Passive-Recon
+```
+
+Verify:
+
+```bash
+pwd
+```
+
+## Step 4: Update Ubuntu Package Information
+
+```bash
+sudo apt update
+```
+
+**Explanation:**
+- `sudo` executes a command with administrator privileges.
+- `apt` is Ubuntu's package management utility.
+- `update` refreshes available package information.
+
+## Step 5: Install WHOIS and DNS Utilities
+
+```bash
+sudo apt install whois dnsutils
+```
+
+**Explanation:**
+- `whois` provides domain registration lookup functionality.
+- `dnsutils` provides DNS tools such as `dig` and `nslookup`.
+
+Verify installation:
+
+```bash
+whois --version
+dig -v
+nslookup -version
+```
+
+## Step 6: Perform WHOIS Lookup
+
+```bash
+whois example.com
+```
+
+**Explanation:**
+- `whois` retrieves publicly available domain registration information.
+- `example.com` is the domain being investigated.
+
+Information to observe:
+- Domain name.
+- Registrar.
+- Registration date.
+- Expiration date.
+- Name servers.
+- Domain status.
+
+Search for registrar information:
+
+```bash
+whois example.com | grep -i "registrar"
+```
+
+**Explanation:**
+- `grep` searches for specific text.
+- `-i` ignores uppercase and lowercase differences.
+- `|` passes the output of WHOIS to grep.
+
+## Step 7: Perform DNS Lookup Using nslookup
+
+Basic DNS lookup:
+
+```bash
+nslookup example.com
+```
+
+**Explanation:**
+
+Displays DNS resolver information and the IP addresses associated with the domain.
+
+Find IPv4 records:
+
+```bash
+nslookup -type=A example.com
+```
+
+Find IPv6 records:
+
+```bash
+nslookup -type=AAAA example.com
+```
+
+Find mail servers:
+
+```bash
+nslookup -type=MX example.com
+```
+
+Find name servers:
+
+```bash
+nslookup -type=NS example.com
+```
+
+Find TXT records:
+
+```bash
+nslookup -type=TXT example.com
+```
+
+**Explanation:**
+
+The `-type` option specifies which DNS record type should be queried.
+
+## Step 8: Perform Advanced DNS Lookup Using dig
+
+Basic DNS lookup:
+
+```bash
+dig example.com
+```
+
+**Explanation:**
+
+Displays detailed DNS query information, including the question, answer, query status and DNS server information.
+
+Display only the answer:
+
+```bash
+dig +short example.com
+```
+
+Retrieve IPv4 records:
+
+```bash
+dig example.com A
+```
+
+Retrieve IPv6 records:
+
+```bash
+dig example.com AAAA
+```
+
+Retrieve mail server records:
+
+```bash
+dig example.com MX
+```
+
+Retrieve name server records:
+
+```bash
+dig example.com NS
+```
+
+Retrieve TXT records:
+
+```bash
+dig example.com TXT
+```
+
+Retrieve SOA records:
+
+```bash
+dig example.com SOA
+```
+
+**Explanation:**
+
+- `A` retrieves IPv4 information.
+- `AAAA` retrieves IPv6 information.
+- `MX` retrieves mail server information.
+- `NS` retrieves name server information.
+- `TXT` retrieves text records.
+- `SOA` retrieves DNS zone administrative information.
+
+## Step 9: Perform Reverse DNS Lookup
+
+```bash
+dig -x 8.8.8.8
+```
+
+**Explanation:**
+- `-x` performs a reverse DNS lookup.
+- `8.8.8.8` is the IP address being investigated.
+- The command attempts to retrieve its PTR record.
+
+## Step 10: Understand DNS Resolution Using Trace
+
+```bash
+dig +trace example.com
+```
+
+**Explanation:**
+
+Displays the DNS resolution process through the DNS hierarchy, including root, top-level domain and authoritative name servers.
+
+## Step 11: Perform DNS Lookup Using host
+
+Basic lookup:
+
+```bash
+host example.com
+```
+
+Mail server lookup:
+
+```bash
+host -t MX example.com
+```
+
+Name server lookup:
+
+```bash
+host -t NS example.com
+```
+
+TXT record lookup:
+
+```bash
+host -t TXT example.com
+```
+
+Reverse lookup:
+
+```bash
+host 8.8.8.8
+```
+
+**Explanation:**
+
+The `host` command provides a simple way to retrieve DNS information.
+
+## Step 12: Create a Reports Directory
+
+```bash
+mkdir Reports
+```
+
+**Explanation:**
+
+Creates a directory to store the reconnaissance results.
+
+## Step 13: Save DNS Results
+
+```bash
+dig example.com > Reports/dns-results.txt
+```
+
+**Explanation:**
+- `>` redirects command output into a file.
+- `Reports/dns-results.txt` specifies the output file.
+
+## Step 14: Save WHOIS Results
+
+```bash
+whois example.com > Reports/whois-results.txt
+```
+
+**Explanation:**
+
+Saves the publicly available WHOIS information into a text file.
+
+## Step 15: Save Name Server Results
+
+```bash
+dig example.com NS > Reports/nameserver-results.txt
+```
+
+**Explanation:**
+
+Saves the DNS name server query results into a separate file.
+
+## Step 16: Verify Saved Reports
+
+```bash
+ls -l Reports
+```
+
+**Explanation:**
+
+Displays the files stored in the Reports directory.
+
+Expected directory contents:
+
+```text
+dns-results.txt
+whois-results.txt
+nameserver-results.txt
+```
+
+Display the DNS report:
+
+```bash
+cat Reports/dns-results.txt
+```
+
+Display the WHOIS report:
+
+```bash
+cat Reports/whois-results.txt
+```
+
+## Step 17: Create a Practical Execution Summary
+
+```bash
+nano Reports/recon-summary.txt
+```
+
+Enter the following information:
+
+```text
+PRACTICAL 03: PASSIVE RECONNAISSANCE
+
+Target Domain: example.com
+
+Tools Used:
+1. WHOIS
+2. nslookup
+3. dig
+4. host
+
+Activities Performed:
+1. Domain registration lookup.
+2. DNS information gathering.
+3. IPv4 and IPv6 record lookup.
+4. Mail server identification.
+5. Name server identification.
+6. TXT and SOA record lookup.
+7. Reverse DNS lookup.
+8. DNS resolution tracing.
+9. Saving reconnaissance results.
+
+Result:
+Successfully performed passive reconnaissance
+and collected publicly available domain and DNS information.
+```
+
+Save using `Ctrl + O`, press `Enter`, and exit using `Ctrl + X`.
+
+## Step 18: Verify the Complete Directory Structure
+
+```bash
+tree
+```
+
+**Expected Structure:**
+
+```text
+Passive-Recon/
+├── Passive-Reconnaissance-Notes.md
+└── Reports/
+    ├── dns-results.txt
+    ├── whois-results.txt
+    ├── nameserver-results.txt
+    └── recon-summary.txt
+```
+
+## Step 19: Final Verification
+
+Run:
+
+```bash
+pwd
+ls -la
+ls -la Reports
+```
+
+These commands verify the current location, practical notes and generated report files.
+
+## Step 20: Practical Result
+
+Successfully performed passive reconnaissance using WHOIS, nslookup, dig and host.
+
+Collected domain registration and DNS information, examined different DNS record types and saved the results in text files for documentation.
+
+## Important Precautions
+
+1. Use authorized domains for reconnaissance.
+2. DNS queries may be logged by the DNS resolver.
+3. Public domain registration information may be hidden by privacy protection.
+4. DNS records may change over time.
+5. Do not perform unauthorized scanning or testing.
+6. Verify saved reports before uploading them publicly.
