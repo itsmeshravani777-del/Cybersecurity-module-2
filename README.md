@@ -167,6 +167,7 @@ This module focuses on understanding reconnaissance techniques used to collect i
 - Reconnaissance tools and techniques.
 
 **Learning Outcome:** Understand how information is collected and analysed to identify potential security weaknesses before conducting further security assessments.
+
 ---
 
 ##  Module 04 – Ethical Hacking & Vulnerability Assessment
@@ -189,6 +190,7 @@ This module focuses on identifying, analysing, evaluating, and prioritising secu
 - Risk classification and remediation planning.
 
 **Learning Outcome:** Understand how to identify vulnerabilities, assess security risks, prioritise weaknesses, and recommend appropriate remediation measures.
+
 ---
 
 ##  Module 05 – Defensive Security & Incident Response
