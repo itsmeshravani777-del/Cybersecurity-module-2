@@ -835,3 +835,539 @@ By understanding these tools and techniques, beginners can develop the knowledge
 8. OWASP Cross Site Scripting Prevention Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
 9. OWASP Authorization Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
 10. Docker Documentation: https://docs.docker.com/
+
+------------------------------------------------------------------------------------------
+
+Step-by-Step Execution
+
+## Step 1: Navigate to the Cybersecurity Directory
+
+### Command
+```bash
+cd ~/Cybersecurity
+```
+
+### Execution
+Moves into the main Cybersecurity project directory.
+
+### Output
+```text
+shravani@ubuntu:~/Cybersecurity$
+```
+
+## Step 2: Create the Practical 08 Folder
+
+### Command
+```bash
+mkdir -p Web-Application-Security/Practical-08
+```
+
+### Execution
+Creates the Web-Application-Security folder and its Practical-08 subfolder.
+
+### Explanation
+- `mkdir` creates a directory.
+- `-p` creates parent directories if they do not exist.
+
+## Step 3: Navigate to the Practical Folder
+
+### Command
+```bash
+cd Web-Application-Security/Practical-08
+```
+
+### Execution
+Moves into the Practical-08 directory.
+
+## Step 4: Check Docker Installation
+
+### Command
+```bash
+docker --version
+```
+
+### Execution
+Checks whether Docker is installed.
+
+### Expected Output
+```text
+Docker version ...
+```
+
+If Docker is not installed, continue with the next steps.
+
+## Step 5: Update Ubuntu Packages
+
+### Command
+```bash
+sudo apt update
+```
+
+### Execution
+Refreshes package information from Ubuntu repositories.
+
+### Explanation
+- `sudo` runs the command with administrator privileges.
+- `apt` is Ubuntu's package manager.
+- `update` refreshes package information.
+
+## Step 6: Install Docker
+
+### Command
+```bash
+sudo apt install docker.io
+```
+
+### Execution
+Installs Docker Engine from Ubuntu repositories.
+
+### Explanation
+Docker allows applications to run inside isolated containers.
+
+## Step 7: Verify Docker Installation
+
+### Command
+```bash
+docker --version
+```
+
+### Execution
+Displays the installed Docker version.
+
+### Expected Output
+```text
+Docker version ...
+```
+
+## Step 8: Start Docker Service
+
+### Command
+```bash
+sudo service docker start
+```
+
+### Execution
+Starts the Docker service.
+
+### Explanation
+Docker needs to be running before containers can be launched.
+
+If your Ubuntu environment uses Docker Desktop integration, start Docker Desktop on Windows instead.
+
+## Step 9: Check Docker Status
+
+### Command
+```bash
+sudo docker ps
+```
+
+### Execution
+Displays currently running Docker containers.
+
+### Expected Output
+```text
+CONTAINER ID   IMAGE   COMMAND   CREATED   STATUS   PORTS   NAMES
+```
+
+An empty list is normal if no containers are running yet.
+
+## Step 10: Download OWASP Juice Shop
+
+### Command
+```bash
+sudo docker pull bkimminich/juice-shop
+```
+
+### Execution
+Downloads the OWASP Juice Shop Docker image.
+
+### Explanation
+OWASP Juice Shop is an intentionally vulnerable web application designed for learning and practicing web application security testing.
+
+## Step 11: Run OWASP Juice Shop
+
+### Command
+```bash
+sudo docker run -d --name juice-shop -p 3000:3000 bkimminich/juice-shop
+```
+
+### Execution
+Starts the Juice Shop application inside a Docker container.
+
+### Explanation
+- `docker run` creates and starts a container.
+- `-d` runs it in the background.
+- `--name juice-shop` assigns a container name.
+- `-p 3000:3000` maps port 3000 on the computer to port 3000 inside the container.
+- `bkimminich/juice-shop` specifies the Docker image.
+
+## Step 12: Verify the Container
+
+### Command
+```bash
+sudo docker ps
+```
+
+### Execution
+Checks whether the Juice Shop container is running.
+
+### Expected Output
+The output should contain a container named:
+
+```text
+juice-shop
+```
+
+Its status should show that it is running.
+
+## Step 13: Open OWASP Juice Shop
+
+### Website
+```text
+http://localhost:3000
+```
+
+### Execution
+1. Open your browser.
+2. Enter the above address.
+3. Wait for the Juice Shop application to load.
+
+### Expected Output
+The OWASP Juice Shop homepage appears.
+
+### Explanation
+The application provides a controlled environment for practicing web application security testing.
+
+## Step 14: Understand the Juice Shop Interface
+
+### Execution
+Explore the following application sections:
+
+- Homepage
+- Product listings
+- Search functionality
+- Login page
+- Registration page
+- Shopping cart
+
+### Explanation
+These features provide examples of common web application functionality that can be examined during security testing.
+
+## Step 15: Configure Burp Suite Proxy
+
+### Execution
+1. Launch Burp Suite Community Edition.
+2. Open the Proxy tab.
+3. Check the Proxy listener settings.
+4. Confirm that the listener is running on `127.0.0.1:8080`.
+5. Configure a separate testing browser profile to use this proxy.
+
+### Proxy Details
+```text
+Proxy Host: 127.0.0.1
+Proxy Port: 8080
+```
+
+### Explanation
+Burp Suite acts as an intermediary between the browser and Juice Shop, allowing HTTP requests and responses to be inspected.
+
+## Step 16: Capture HTTP Requests Using Burp Suite
+
+### Execution
+1. Open Burp Suite.
+2. Select Proxy → Intercept.
+3. Enable interception.
+4. Open Juice Shop in the configured browser.
+5. Observe the intercepted requests.
+
+### Explanation
+Burp Suite captures requests sent by the browser to the web application.
+
+Important request details include:
+- HTTP method
+- URL
+- Host header
+- Request headers
+- Parameters
+
+## Step 17: Inspect HTTP History
+
+### Execution
+1. Open Burp Suite.
+2. Select Proxy → HTTP history.
+3. Select a captured request.
+4. Inspect the request and response.
+
+### Explanation
+HTTP history stores captured communication between the browser and the web application.
+
+It helps understand how application features communicate with the server.
+
+## Step 18: Use Burp Suite Repeater
+
+### Execution
+1. Select a Juice Shop request from HTTP history.
+2. Right-click the request.
+3. Select Send to Repeater.
+4. Open the Repeater tab.
+5. Click Send.
+6. Review the server response.
+
+### Explanation
+Repeater allows requests to be resent and modified for controlled testing.
+
+Only test requests belonging to your local Juice Shop application.
+
+## Step 19: Configure OWASP ZAP
+
+### Execution
+1. Launch OWASP ZAP.
+2. Create a temporary session.
+3. Open the Quick Start section.
+4. Check the local proxy configuration.
+5. Configure a separate testing browser profile to use the ZAP proxy.
+
+### Typical Proxy Details
+```text
+Proxy Host: 127.0.0.1
+Proxy Port: 8080
+```
+
+If Burp Suite is already using port 8080, stop its listener or configure ZAP to use another available port.
+
+### Explanation
+OWASP ZAP intercepts and analyzes web application traffic to identify potential security issues.
+
+## Step 20: Browse Juice Shop Through ZAP
+
+### Website
+```text
+http://localhost:3000
+```
+
+### Execution
+1. Open the browser configured for ZAP.
+2. Visit the Juice Shop homepage.
+3. Browse different application pages.
+4. Observe captured requests in the History panel.
+
+### Explanation
+Browsing the application generates HTTP traffic that ZAP can inspect.
+
+## Step 21: Perform Passive Scanning
+
+### Execution
+1. Browse the Juice Shop application through ZAP.
+2. Open the Alerts section.
+3. Review the alerts generated during browsing.
+4. Select individual alerts.
+5. Read their descriptions and recommendations.
+
+### Explanation
+Passive scanning analyzes observed traffic without intentionally sending additional attack requests.
+
+It may identify:
+- Missing security headers.
+- Cookie configuration issues.
+- Information disclosure.
+- Other observable security concerns.
+
+## Step 22: Explore SQL Injection Testing
+
+### Execution
+1. Open Juice Shop.
+2. Locate its login or search functionality.
+3. Review how the application accepts user input.
+4. Use the local training application's guided challenges to understand SQL injection.
+5. Observe the HTTP requests and responses using Burp Suite or ZAP.
+
+### Example Test Input
+```text
+' OR '1'='1
+```
+
+### Explanation
+SQL injection occurs when untrusted user input is incorrectly included in database queries.
+
+The example is a commonly used training input. Use it only in the local Juice Shop lab.
+
+Do not assume that a response indicates a vulnerability without investigating the evidence.
+
+## Step 23: Explore Cross-Site Scripting (XSS)
+
+### Execution
+1. Open the Juice Shop search functionality.
+2. Examine how user input is displayed.
+3. Use a guided XSS training challenge.
+4. Observe how the application handles the supplied input.
+
+### Example Test Input
+```html
+<script>alert('XSS')</script>
+```
+
+### Explanation
+Cross-Site Scripting occurs when an application improperly handles untrusted content that is rendered in a browser.
+
+It may allow attacker-controlled scripts to execute in another user's browser.
+
+Use this test only in your local training application.
+
+## Step 24: Explore Authentication Testing
+
+### Execution
+1. Open the Juice Shop login page.
+2. Review the login request using Burp Suite or ZAP.
+3. Inspect the request parameters and response.
+4. Review how the application handles authentication errors.
+5. Observe whether session-related information is returned.
+
+### Explanation
+Authentication testing examines how an application verifies user identity and manages login sessions.
+
+Never use real account credentials during practice.
+
+## Step 25: Explore Access Control
+
+### Execution
+1. Browse the application's available pages.
+2. Observe which features are accessible without logging in.
+3. Review the requests made when accessing protected features.
+4. Use Juice Shop's guided access-control challenges.
+5. Document any observed differences in application responses.
+
+### Explanation
+Access control determines which resources and operations a user is allowed to access.
+
+Incorrect access control may allow unauthorized users to access restricted information or functionality.
+
+## Step 26: Explore ZAP Active Scan
+
+### Execution
+1. Open OWASP ZAP.
+2. Select the local Juice Shop target.
+3. Locate the Active Scan option.
+4. Review the target and scan configuration.
+5. Start the scan only against your local Juice Shop instance.
+6. Observe the progress and resulting alerts.
+
+### Explanation
+Active scanning sends additional test requests to identify potential security weaknesses.
+
+Unlike passive scanning, it can affect the target application. Use it only in your isolated training environment.
+
+## Step 27: Review Security Findings
+
+### Execution
+1. Open the Alerts panel in ZAP.
+2. Select each finding.
+3. Review its risk level.
+4. Read the evidence and description.
+5. Review the recommended solution.
+
+### Explanation
+Security findings may be grouped into different risk categories:
+
+- High
+- Medium
+- Low
+- Informational
+
+An alert is a potential finding and must be verified before being treated as a confirmed vulnerability.
+
+## Step 28: Create the Reports Directory
+
+### Command
+```bash
+cd ~/Cybersecurity/Web-Application-Security/Practical-08
+mkdir -p Reports
+```
+
+### Execution
+Creates a Reports directory for storing practical documentation.
+
+## Step 29: Create the Practical Execution Report
+
+### Command
+```bash
+nano Reports/Web-Application-Security-Report.md
+```
+
+### Execution
+Opens Nano to create a report describing the practical.
+
+### Content to Paste
+```text
+Practical 08: Web Application Security Testing
+
+1. Installed and verified Docker.
+2. Downloaded the OWASP Juice Shop image.
+3. Launched Juice Shop locally.
+4. Verified the running container.
+5. Explored the Juice Shop interface.
+6. Configured Burp Suite Proxy.
+7. Captured and inspected HTTP requests.
+8. Used Burp Suite Repeater.
+9. Configured OWASP ZAP.
+10. Performed passive scanning.
+11. Explored SQL injection and XSS concepts.
+12. Examined authentication and access control.
+13. Explored active scanning in the local lab.
+14. Reviewed and documented security findings.
+```
+
+### Save and Exit
+- Press `Ctrl + O` to save.
+- Press `Enter` to confirm.
+- Press `Ctrl + X` to exit.
+
+## Step 30: Verify Created Files
+
+### Command
+```bash
+find . -maxdepth 3 -type f
+```
+
+### Execution
+Lists files created inside the Practical-08 directory.
+
+### Expected Structure
+```text
+Practical-08/
+├── Reports/
+│   └── Web-Application-Security-Report.md
+└── Web-Application-Security-Notes.md
+```
+
+The notes file should also be present after saving it.
+
+## Step 31: Stop the Juice Shop Container
+
+### Command
+```bash
+sudo docker stop juice-shop
+```
+
+### Execution
+Stops the running Juice Shop container after completing the practical.
+
+### Explanation
+Stopping the container releases the resources used by the running application.
+
+### Optional: Remove the Container
+
+```bash
+sudo docker rm juice-shop
+```
+
+This removes the stopped container. The downloaded Docker image remains available.
+
+## Conclusion
+
+In this practical, OWASP Juice Shop was used as a local training application for web application security testing.
+
+The practical covered Docker setup, application deployment, Burp Suite traffic interception, OWASP ZAP scanning, SQL injection concepts, XSS, authentication, access control, and security report documentation.
+
+These tools help security testers understand web application communication and identify potential vulnerabilities in authorized testing environments.
+
+**Security Note:** Perform security testing only on applications you own or have explicit permission to test. Keep Juice Shop local and do not expose the vulnerable application publicly.
