@@ -832,3 +832,416 @@ Note: Replace `filename.sh` with the actual downloaded installer filename.
 3. OWASP ZAP Documentation: https://www.zaproxy.org/docs/
 4. OWASP Top 10: https://owasp.org/www-project-top-ten/
 5. OWASP Web Security Testing Guide: https://owasp.org/www-project-web-security-testing-guide/
+
+--------------------------------------------------------------------------------------------
+
+Step-by-Step Execution
+
+## Step 1: Navigate to the Cybersecurity Directory
+
+### Command
+```bash
+cd ~/Cybersecurity
+```
+
+### Execution
+Moves into the main Cybersecurity project directory.
+
+### Output
+```text
+shravani@ubuntu:~/Cybersecurity$
+```
+
+## Step 2: Create the Practical 07 Folder
+
+### Command
+```bash
+mkdir -p OWASP-ZAP/Practical-07
+```
+
+### Execution
+Creates the OWASP-ZAP folder and its Practical-07 subfolder.
+
+### Explanation
+- `mkdir` creates a directory.
+- `-p` creates parent directories if they do not exist.
+
+## Step 3: Navigate to the Practical Folder
+
+### Command
+```bash
+cd OWASP-ZAP/Practical-07
+```
+
+### Execution
+Moves into the Practical-07 directory.
+
+## Step 4: Update Ubuntu Packages
+
+### Command
+```bash
+sudo apt update
+```
+
+### Execution
+Refreshes the available package information from Ubuntu repositories.
+
+### Explanation
+- `sudo` runs the command with administrator privileges.
+- `apt` is Ubuntu's package manager.
+- `update` refreshes package information.
+
+## Step 5: Install Java
+
+### Command
+```bash
+sudo apt install default-jre
+```
+
+### Execution
+Installs the Java Runtime Environment.
+
+### Explanation
+Java is required for running the OWASP ZAP cross-platform package when using its Java-based distribution.
+
+## Step 6: Verify Java Installation
+
+### Command
+```bash
+java -version
+```
+
+### Execution
+Displays the installed Java version.
+
+### Expected Output
+```text
+openjdk version "..."
+```
+
+The exact version depends on the installed package.
+
+## Step 7: Download OWASP ZAP
+
+### Website
+https://www.zaproxy.org/download/
+
+### Execution
+1. Open the official OWASP ZAP download page.
+2. Select the Linux installation option.
+3. Download the appropriate installer.
+4. Save it in the Downloads directory.
+
+### Explanation
+OWASP ZAP (Zed Attack Proxy) is an open-source web application security testing tool used to inspect web traffic and identify potential security issues.
+
+## Step 8: Navigate to Downloads
+
+### Command
+```bash
+cd ~/Downloads
+```
+
+### Execution
+Moves into the Downloads directory.
+
+### Command
+```bash
+ls -lh
+```
+
+### Execution
+Displays downloaded files and their sizes.
+
+### Explanation
+Use this command to identify the downloaded OWASP ZAP installer.
+
+## Step 9: Run the Installer
+
+### Execution
+If you downloaded the Linux installer with a `.sh` extension, first identify its exact filename using `ls -lh`.
+
+### Command
+```bash
+chmod +x ZAP_*_unix.sh
+```
+
+### Execution
+Adds executable permission to the installer.
+
+### Explanation
+- `chmod` changes file permissions.
+- `+x` adds executable permission.
+- `*` matches the version-specific filename.
+
+### Command
+```bash
+./ZAP_*_unix.sh
+```
+
+### Execution
+Starts the OWASP ZAP installation wizard.
+
+Follow the installation instructions and complete the setup.
+
+**Note:** If you downloaded a different package format, follow the instructions for that package rather than using these commands.
+
+## Step 10: Launch OWASP ZAP
+
+### Execution
+1. Open the Ubuntu application menu.
+2. Search for OWASP ZAP or ZAP.
+3. Click the application to launch it.
+
+### Expected Output
+The OWASP ZAP startup window appears.
+
+## Step 11: Create a ZAP Session
+
+### Execution
+1. Select whether to persist the session.
+2. For a basic practical, choose a temporary session if available.
+3. Click Start or Continue.
+
+### Explanation
+A ZAP session stores information collected during testing, including sites, requests, responses and alerts.
+
+## Step 12: Understand the ZAP Interface
+
+### Execution
+Explore the main interface.
+
+Important sections include:
+
+- Quick Start
+- Sites
+- History
+- Alerts
+- Request
+- Response
+- HUD
+
+### Explanation
+These sections help testers navigate websites, inspect traffic and review potential security findings.
+
+## Step 13: Open the Quick Start Section
+
+### Execution
+1. Select **Quick Start**.
+2. Review the available testing options.
+3. Locate the automated scan option.
+
+### Explanation
+Quick Start provides shortcuts for accessing common ZAP functions.
+
+## Step 14: Open an Authorized Test Application
+
+### Test Application
+```text
+http://localhost:3000
+```
+
+### Execution
+Use a deliberately vulnerable local training application, such as OWASP Juice Shop, running on your own machine.
+
+If the application is not installed or running, do not proceed with scanning until it is available.
+
+### Explanation
+A local training application provides a controlled environment for learning web application security testing.
+
+## Step 15: Configure the ZAP Proxy
+
+### Execution
+1. Open ZAP settings.
+2. Locate the local proxy configuration.
+3. Check the proxy address and port.
+4. Use the configured ZAP proxy in a separate test browser profile.
+
+### Typical Proxy Details
+```text
+Proxy Host: 127.0.0.1
+Proxy Port: 8080
+```
+
+### Explanation
+ZAP acts as an intermediary between the browser and the web application, allowing requests and responses to be inspected.
+
+The port may differ if another application is already using 8080.
+
+## Step 16: Browse the Test Application
+
+### Execution
+1. Open the configured test browser.
+2. Navigate to the local training application.
+3. Browse its available pages.
+4. Observe the requests in ZAP's History section.
+
+### Explanation
+Browsing generates HTTP requests that ZAP can capture and organize.
+
+## Step 17: Perform a Passive Scan
+
+### Execution
+1. Browse the authorized local application through ZAP.
+2. Open the **Alerts** section.
+3. Review alerts generated during browsing.
+4. Inspect the details of each alert.
+
+### Explanation
+Passive scanning analyzes observed traffic without intentionally sending additional attack requests.
+
+It can identify potential issues such as:
+- Missing security headers.
+- Cookie configuration concerns.
+- Information disclosure.
+- Other observable security weaknesses.
+
+## Step 18: Explore the Sites Section
+
+### Execution
+1. Open the **Sites** panel.
+2. Expand the local test application.
+3. Review the discovered pages and endpoints.
+
+### Explanation
+The Sites panel organizes the application structure discovered by ZAP.
+
+## Step 19: Explore the History Section
+
+### Execution
+1. Open **History**.
+2. Select a captured request.
+3. Review the request and response details.
+
+### Explanation
+History stores HTTP communication observed during browsing.
+
+Important details include:
+- Request method.
+- URL.
+- HTTP status code.
+- Request headers.
+- Response headers.
+- Response body.
+
+## Step 20: Review Security Alerts
+
+### Execution
+1. Open the **Alerts** panel.
+2. Select an alert.
+3. Review its risk level.
+4. Read the description and evidence.
+5. Review the suggested solution.
+
+### Explanation
+ZAP groups potential security findings into alerts.
+
+Common risk categories include:
+- High
+- Medium
+- Low
+- Informational
+
+An alert is an indication that something may require investigation, not automatic proof of an exploitable vulnerability.
+
+## Step 21: Explore Active Scan
+
+### Execution
+1. Use only your local training application.
+2. Select the authorized target in the Sites panel.
+3. Open the active scan option.
+4. Review the scan configuration.
+5. Do not start the scan until you have confirmed that the target is your own lab application.
+
+### Explanation
+Active scanning sends additional test requests to identify possible vulnerabilities.
+
+Unlike passive scanning, active scanning can affect the target application. It should only be performed in an authorized lab environment.
+
+## Step 22: Save or Export the Report
+
+### Execution
+1. Open the **Report** menu or reporting option.
+2. Select an available report format.
+3. Choose HTML or another supported format.
+4. Save the report in the Practical-07 Reports directory.
+
+### Explanation
+ZAP reports help document alerts, risk levels, evidence and recommendations.
+
+Report formats depend on the installed ZAP version and available reporting features.
+
+## Step 23: Create the Reports Directory
+
+### Command
+```bash
+cd ~/Cybersecurity/OWASP-ZAP/Practical-07
+mkdir -p Reports
+```
+
+### Execution
+Creates a directory for storing ZAP reports.
+
+## Step 24: Create the Practical Execution Report
+
+### Command
+```bash
+nano Reports/OWASP-ZAP-Execution-Report.md
+```
+
+### Execution
+Opens Nano to create the practical report.
+
+### Content to Paste
+```text
+Practical 07: OWASP ZAP Web Application Security Testing
+
+1. Installed OWASP ZAP.
+2. Created a ZAP session.
+3. Explored the ZAP interface.
+4. Configured the local proxy.
+5. Connected a test browser.
+6. Browsed an authorized local training application.
+7. Observed HTTP requests in History.
+8. Reviewed passive scan alerts.
+9. Explored the Sites panel.
+10. Reviewed security findings and recommendations.
+11. Explored active scan configuration in the local lab.
+12. Exported or reviewed the security report.
+```
+
+### Save and Exit
+- Press `Ctrl + O` to save.
+- Press `Enter` to confirm.
+- Press `Ctrl + X` to exit.
+
+## Step 25: Verify Created Files
+
+### Command
+```bash
+find . -maxdepth 3 -type f
+```
+
+### Execution
+Lists the files created inside the Practical-07 directory.
+
+### Expected Structure
+```text
+Practical-07/
+├── Reports/
+│   ├── OWASP-ZAP-Execution-Report.md
+│   └── ZAP-Report.html
+└── OWASP-ZAP-Notes.md
+```
+
+The HTML report appears only after exporting it from ZAP.
+
+## Conclusion
+
+In this practical, OWASP ZAP was used to understand web application security testing.
+
+The execution covered installation, session creation, proxy configuration, browsing an authorized test application, passive scanning, reviewing alerts, exploring active scan configuration and exporting reports.
+
+OWASP ZAP is an important web security testing tool used by authorized security testers to identify and investigate potential weaknesses in web applications.
+
+**Security Note:** Perform active scans only against applications you own or have explicit permission to test.
