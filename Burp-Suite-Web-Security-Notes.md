@@ -813,3 +813,386 @@ Burp Suite is an important tool used in web application security testing. It pro
 Through this practical, the working of an intercepting proxy and the purpose of major Burp Suite components were studied. The practical also demonstrated how requests and responses can be analyzed to understand application behavior.
 
 Burp Suite helps cybersecurity professionals identify and investigate potential web application security weaknesses. It is an essential tool for learning and performing authorized web application security assessments.
+
+-----------------------------------------------------------------------------------------
+
+Step-by-Step Execution
+
+## Step 1: Update Ubuntu Packages
+
+### Command
+```bash
+sudo apt update
+```
+
+### Execution
+Updates the package information from Ubuntu repositories.
+
+### Explanation
+- `sudo` runs the command with administrator privileges.
+- `apt` is Ubuntu's package manager.
+- `update` refreshes package information.
+
+## Step 2: Install Java
+
+### Command
+```bash
+sudo apt install default-jre
+```
+
+### Execution
+Installs the Java Runtime Environment if it is not already installed.
+
+### Explanation
+Burp Suite Community Edition requires Java when using its standalone JAR distribution.
+
+## Step 3: Verify Java Installation
+
+### Command
+```bash
+java -version
+```
+
+### Execution
+Displays the installed Java version.
+
+### Expected Output
+```text
+openjdk version "..."
+```
+
+The exact version depends on the installed package.
+
+## Step 4: Download Burp Suite Community Edition
+
+### Command
+Open the official PortSwigger download page:
+
+https://portswigger.net/burp/communitydownload
+
+### Execution
+1. Select Burp Suite Community Edition.
+2. Choose the Linux installer.
+3. Download the installer.
+4. Save it in your Downloads directory.
+
+### Explanation
+Burp Suite Community Edition is a free web security testing tool used to inspect and analyze HTTP/HTTPS traffic.
+
+## Step 5: Navigate to the Downloads Directory
+
+### Command
+```bash
+cd ~/Downloads
+```
+
+### Execution
+Moves to the Downloads directory.
+
+### Command
+```bash
+ls -lh
+```
+
+### Execution
+Lists downloaded files and their sizes.
+
+### Explanation
+Use this command to identify the downloaded Burp Suite installer.
+
+## Step 6: Run the Burp Suite Installer
+
+### Command
+```bash
+chmod +x ./burpsuite_community_linux_*.sh
+```
+
+### Execution
+Gives the downloaded installer executable permission.
+
+### Explanation
+- `chmod` changes file permissions.
+- `+x` adds executable permission.
+- The wildcard `*` matches the version-specific part of the filename.
+
+### Command
+```bash
+./burpsuite_community_linux_*.sh
+```
+
+### Execution
+Starts the Burp Suite installation wizard.
+
+### Instructions
+1. Follow the installation wizard.
+2. Accept the license agreement.
+3. Choose the installation location.
+4. Complete the installation.
+
+**Note:** If the downloaded file has a different name or is a `.jar` file, use the instructions provided for that download instead.
+
+## Step 7: Launch Burp Suite
+
+### Execution
+1. Open the Ubuntu application menu.
+2. Search for **Burp Suite Community Edition**.
+3. Click the application to launch it.
+
+Alternatively, launch it from the terminal using its installed launcher if available.
+
+### Expected Output
+The Burp Suite startup window appears.
+
+## Step 8: Configure Burp Suite
+
+### Execution
+1. Select **Temporary project**.
+2. Click **Next**.
+3. Select **Use Burp defaults**.
+4. Click **Start Burp**.
+
+### Explanation
+A temporary project is suitable for basic practical exercises. Burp defaults provide the standard configuration.
+
+### Expected Output
+The main Burp Suite interface opens.
+
+## Step 9: Open the Proxy Tool
+
+### Execution
+1. Select the **Proxy** tab.
+2. Open **Proxy settings**.
+3. Find the Proxy listeners section.
+4. Check that a listener is running on `127.0.0.1:8080`.
+
+### Explanation
+Burp Proxy acts as an intermediary between the browser and a web application, allowing HTTP/HTTPS requests and responses to be inspected.
+
+## Step 10: Configure Browser Proxy
+
+### Execution
+Configure a browser or a separate browser profile to use the following proxy:
+
+```text
+Proxy Host: 127.0.0.1
+Proxy Port: 8080
+```
+
+### Explanation
+This routes browser traffic through Burp Suite.
+
+Use a separate testing browser profile to avoid interfering with normal browsing.
+
+## Step 11: Enable Intercept
+
+### Execution
+1. Open Burp Suite.
+2. Select **Proxy**.
+3. Open **Intercept**.
+4. Click **Intercept is off** to turn interception on.
+
+### Explanation
+When interception is enabled, Burp pauses matching requests so they can be inspected before forwarding.
+
+## Step 12: Open a Test Website
+
+### Test Website
+```text
+http://httpbin.org
+```
+
+### Execution
+1. Open the configured browser.
+2. Enter the test website address.
+3. Observe the request in Burp Suite.
+
+### Expected Output
+Burp Proxy displays the intercepted HTTP request if the browser is configured correctly.
+
+**Note:** Use only test services and applications you are authorized to access.
+
+## Step 13: Inspect an HTTP Request
+
+### Execution
+When a request is intercepted, inspect the following:
+
+- Request method
+- URL
+- Host header
+- User-Agent header
+- Accept header
+- Other request headers
+
+### Explanation
+An HTTP request contains information sent by the browser to the web server.
+
+Common request methods include:
+
+- `GET` – retrieves information.
+- `POST` – submits information.
+- `PUT` – creates or replaces a resource.
+- `DELETE` – requests resource deletion.
+
+## Step 14: Forward an Intercepted Request
+
+### Execution
+1. Review the intercepted request.
+2. Click **Forward**.
+3. Observe the browser response.
+
+### Explanation
+The Forward option sends the intercepted request to the destination server.
+
+To allow requests to pass without pausing, switch interception off.
+
+## Step 15: Inspect HTTP Responses
+
+### Execution
+1. Open **Proxy → HTTP history**.
+2. Select a captured request.
+3. Inspect its response.
+
+### Explanation
+An HTTP response contains information returned by the server.
+
+Important response details include:
+
+- Status code
+- Response headers
+- Content type
+- Response body
+
+Common status codes:
+
+| Status Code | Meaning |
+|---|---|
+| 200 | OK |
+| 301 | Moved Permanently |
+| 302 | Found / Redirect |
+| 400 | Bad Request |
+| 403 | Forbidden |
+| 404 | Not Found |
+| 500 | Internal Server Error |
+
+## Step 16: Use the Repeater Tool
+
+### Execution
+1. Open **Proxy → HTTP history**.
+2. Select a captured request.
+3. Right-click the request.
+4. Select **Send to Repeater**.
+5. Open the **Repeater** tab.
+6. Click **Send**.
+7. Inspect the response.
+
+### Explanation
+Repeater allows a captured request to be sent repeatedly after making controlled changes.
+
+It is useful for understanding how a web application responds to different requests.
+
+Only modify requests sent to an authorized test application.
+
+## Step 17: Understand the Intruder Tool
+
+### Execution
+1. Select a captured request from HTTP history.
+2. Right-click it.
+3. Select **Send to Intruder**.
+4. Open the **Intruder** tab.
+5. Inspect the request and its available configuration.
+
+### Explanation
+Intruder automates sending requests with different payload values.
+
+It can help authorized testers evaluate input handling and application behavior.
+
+Use only a local lab or an application where automated testing is explicitly permitted. Do not launch an attack against a public website.
+
+## Step 18: Review Site Map
+
+### Execution
+1. Open the **Target** tab.
+2. Select **Site map**.
+3. Review the hosts and application paths collected during browsing.
+
+### Explanation
+The Site map organizes the application structure and resources observed by Burp Suite.
+
+It helps testers understand which pages and endpoints have been accessed.
+
+## Step 19: Save Burp Suite Project
+
+### Execution
+For a temporary project, save any required observations separately before closing Burp Suite.
+
+For a project that must be retained, create a disk-based project when starting Burp Suite, if supported by your edition.
+
+### Explanation
+Saving project data helps preserve captured traffic and testing observations for future analysis.
+
+Avoid uploading raw project files containing cookies, authentication tokens, or private traffic to a public GitHub repository.
+
+## Step 20: Document Practical Results
+
+### Command
+```bash
+cd ~/Cybersecurity
+mkdir -p Burp-Suite/Practical-06/Reports
+cd Burp-Suite/Practical-06
+```
+
+### Execution
+Creates the Practical-06 directory and its Reports subdirectory.
+
+### Command
+```bash
+nano Burp-Suite-Execution-Report.md
+```
+
+### Execution
+Opens Nano to create a report describing the practical.
+
+### Suggested Report Content
+
+```text
+Practical 06: Burp Suite Web Security Testing
+
+1. Burp Suite Community Edition was installed.
+2. The Burp Proxy listener was configured.
+3. Browser traffic was routed through Burp Suite.
+4. HTTP requests and responses were inspected.
+5. Requests were forwarded using Proxy.
+6. Repeater was used to resend a test request.
+7. Intruder and Site map features were explored.
+8. Observations were documented.
+```
+
+### Save and Exit
+- Press `Ctrl + O` to save.
+- Press `Enter` to confirm.
+- Press `Ctrl + X` to exit.
+
+## Step 21: Verify Created Files
+
+### Command
+```bash
+find . -maxdepth 2 -type f
+```
+
+### Execution
+Lists the files created inside the Practical-06 folder.
+
+### Expected Structure
+```text
+Practical-06/
+├── Burp-Suite-Execution-Report.md
+└── Reports/
+```
+
+## Conclusion
+
+In this practical, Burp Suite Community Edition was used to understand web application traffic inspection and basic web security testing.
+
+The practical covered installation, proxy configuration, HTTP request and response analysis, forwarding requests, Repeater, Intruder, and Site map.
+
+Burp Suite is an important web security testing tool because it helps authorized testers understand how web applications communicate and identify potential security weaknesses.
