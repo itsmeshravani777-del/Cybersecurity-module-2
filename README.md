@@ -1,70 +1,66 @@
-# Linux, Security Tools & Reconnaissance
+# Cybersecurity Learning Repository
 
-## Module 02
+A structured collection of cybersecurity learning notes, practical exercises, command references, security tools, and technical documentation developed through hands-on learning.
 
-**Duration:** 10 December 2026 – 14 December 2026  
-**Level:** Beginner  
-**Domain:** Cybersecurity, Linux Administration, Network Security and Ethical Hacking
+---
 
 ## About This Repository
 
-This repository documents my learning journey in Linux fundamentals, cybersecurity tools, network reconnaissance, network analysis, and basic security auditing.
+This repository documents my learning journey in **Linux fundamentals, reconnaissance, network security, ethical hacking, vulnerability assessment, defensive security, and incident response**.
 
-The purpose of this module was to understand Linux commands, explore essential security tools, perform controlled reconnaissance, examine network traffic, and learn how to identify and document potential security weaknesses.
+The objective is to develop a practical understanding of cybersecurity concepts, explore industry-relevant tools, perform security assessments in authorised environments, and document the techniques used to identify, analyse, and address potential security weaknesses.
 
-All security testing activities are intended for personal learning, local labs, and systems for which permission has been granted.
+The repository is organised into learning modules containing theoretical notes, practical exercises, command examples, tool references, and key learning outcomes. It also serves as a reference for revision and continued development of cybersecurity skills.
 
-## Key Learning Objectives
+All practical activities are intended for personal learning, controlled lab environments, and systems for which explicit permission has been granted.
 
-1. Learn Linux fundamentals, including files, directories, permissions, users, groups, processes, and basic security.
-2. Understand passive and active reconnaissance.
-3. Learn DNS and domain information gathering and network enumeration.
-4. Explore essential cybersecurity tools such as Nmap, Wireshark, Burp Suite, and OWASP ZAP.
-5. Build an understanding of a controlled reconnaissance and security testing lab.
-6. Identify, analyze, and document potential security findings.
+---
 
-## Tools and Technologies
+## Modules Overview
 
-| Tool | Purpose |
-|---|---|
-| Ubuntu Linux | Linux command-line environment |
-| Terminal | Executing Linux commands |
-| Nmap | Network discovery and port scanning |
-| Wireshark | Network traffic capture and analysis |
-| Burp Suite | Web application security testing |
-| OWASP ZAP | Web application vulnerability assessment |
-| OWASP Juice Shop | Intentionally vulnerable application for security practice |
-| Git and GitHub | Version control and project documentation |
+| Module | Title | Main Focus |
+|---|---|---|
+| Module 02 | Linux, Security Tools & Reconnaissance | Linux fundamentals, reconnaissance, network analysis, and security tools |
+| Module 03 | Reconnaissance & Information Gathering | Passive and active reconnaissance, OSINT, and information collection |
+| Module 04 | Ethical Hacking & Vulnerability Assessment | Ethical hacking methodologies, vulnerability identification, and risk assessment |
+| Module 05 | Defensive Security & Incident Response | Security monitoring, threat detection, incident investigation, and response |
 
-## Practical Topics Covered
+---
 
-### 1. Linux Fundamentals
+## Module 02 – Linux, Security Tools & Reconnaissance
 
+### Overview
+
+This module establishes a foundation in Linux administration, cybersecurity tools, network reconnaissance, network traffic analysis, and basic security auditing.
+
+It introduces essential Linux commands and security utilities while providing practical experience in inspecting network activity, exploring web application security, and identifying potential security weaknesses in authorised environments.
+
+### Key Topics Covered
+
+**1. Linux Fundamentals**
 - Linux directory and file management.
 - Basic terminal commands.
 - File permissions and ownership.
-- Users and groups.
+- User and group management.
 - Process management.
 - System and network information.
 - Basic Linux security concepts.
 
-### 2. Reconnaissance
-
+**2. Reconnaissance**
 - Introduction to cybersecurity reconnaissance.
 - Passive and active reconnaissance.
 - DNS and domain information gathering.
 - Network enumeration.
 - Information collection and documentation.
-- Understanding authorized reconnaissance.
+- Understanding authorised reconnaissance.
 
-### 3. Network Scanning with Nmap
-
+**3. Network Scanning with Nmap**
 - Introduction to Nmap.
-- Checking Nmap installation and version.
+- Installation and version verification.
 - Localhost scanning.
 - Port scanning.
 - Service and version detection.
-- Understanding scan results.
+- Understanding and interpreting scan results.
 
 Example commands:
 
@@ -75,106 +71,95 @@ nmap -sV 127.0.0.1
 nmap -p 1-1000 127.0.0.1
 ```
 
-### 4. Network Traffic Analysis with Wireshark
-
+**4. Network Traffic Analysis with Wireshark**
 - Introduction to packet analysis.
-- Capturing network traffic.
+- Network traffic capture.
 - Understanding network protocols.
 - Examining packet information.
 - Applying display filters.
 - Identifying basic network communication patterns.
 
-### 5. Web Application Security Testing
-
+**5. Web Application Security Testing**
 - Introduction to web application security.
 - Understanding HTTP requests and responses.
 - Exploring Burp Suite.
 - Intercepting and examining web requests.
 - Introduction to OWASP ZAP.
 - Understanding common web application security weaknesses.
-- Practicing in the local OWASP Juice Shop environment.
+- Practising in the OWASP Juice Shop environment.
 
-### 6. Network Security Auditing
-
-- Checking network interfaces and routing information.
+**6. Network Security Auditing**
+- Inspecting network interfaces and routing information.
 - Identifying listening ports and services.
-- Examining firewall status using UFW.
-- Checking running system services.
-- Identifying available software updates.
-- Understanding vulnerability assessment.
-- Learning about Greenbone/OpenVAS.
+- Checking firewall status using UFW.
+- Examining running system services.
+- Checking available software updates.
+- Introduction to vulnerability assessment.
+- Exploring Greenbone/OpenVAS.
 - Understanding security findings and risk severity.
-- Preparing a security audit report.
+- Preparing a basic security audit report.
 
-## Learning Environment
+### Learning Environment
 
-**Operating System:** Ubuntu 26.04.1 LTS  
-**Environment:** Windows Subsystem for Linux 2 (WSL2)  
-**Architecture:** x86-64
+- **Operating System:** Ubuntu 26.04.1 LTS
+- **Environment:** Windows Subsystem for Linux 2 (WSL2)
+- **Architecture:** x86-64
 
-The practical exercises were performed in an Ubuntu environment using Linux command-line tools and authorized local testing environments.
+### Learning Outcomes
 
-
-## Key Learning Outcomes
-
-After completing this module, I gained practical familiarity with:
-
-- Working with the Linux terminal.
-- Managing files, directories, users, and permissions.
-- Understanding passive and active reconnaissance.
-- Using Nmap for basic network scanning.
-- Analyzing network packets using Wireshark.
-- Understanding web traffic interception with Burp Suite.
-- Exploring web application security testing with OWASP ZAP.
-- Inspecting network services, ports, and firewall configurations.
-- Understanding vulnerability assessment and security reporting.
-- Documenting cybersecurity learning through GitHub.
-
-## Security and Ethical Usage
-
-Cybersecurity tools must be used responsibly.
-
-- Perform scans only on systems you own or have explicit permission to test.
-- Use intentionally vulnerable applications for security practice.
-- Do not access or modify unauthorized systems.
-- Avoid collecting or sharing sensitive information.
-- Follow responsible disclosure practices when reporting vulnerabilities.
-
-## Conclusion
-
-This module provided a foundation in Linux, reconnaissance, network security, and essential cybersecurity tools.
-
-Through practical exercises and documentation, I developed an understanding of how security professionals inspect systems, analyze network activity, explore web application security, and document potential security issues.
-
-This repository serves as a record of my learning progress and a foundation for further cybersecurity studies.
+- Gained familiarity with Linux commands and system administration.
+- Understood file permissions, users, groups, and processes.
+- Learned the fundamentals of passive and active reconnaissance.
+- Used Nmap for basic network scanning.
+- Explored packet capture and analysis using Wireshark.
+- Understood HTTP traffic interception using Burp Suite.
+- Explored web application security testing with OWASP ZAP.
+- Learned basic network inspection and security auditing.
+- Developed an understanding of vulnerability assessment and reporting.
 
 ---
 
 ## Module 03 – Reconnaissance & Information Gathering
 
-This module focuses on understanding reconnaissance techniques used to collect information about target systems, networks, and organisations during the initial stages of security assessment.
+### Overview
 
-**Key Topics Covered:**
+This module focuses on reconnaissance techniques used to collect information about target systems, networks, and organisations during the initial stages of a security assessment.
+
+It introduces methods of gathering publicly available information and examining domain, DNS, IP address, and network-related details to understand a target's potential exposure.
+
+### Key Topics Covered
+
 - Introduction to reconnaissance.
 - Passive and active reconnaissance.
-- Information gathering techniques.
+- Information-gathering techniques.
 - OSINT (Open-Source Intelligence).
 - Domain and DNS information gathering.
 - WHOIS lookup.
 - IP address and network information.
 - Subdomain discovery.
-- Identifying publicly available information.
+- Identification of publicly available information.
 - Reconnaissance tools and techniques.
 
-**Learning Outcome:** Understand how information is collected and analysed to identify potential security weaknesses before conducting further security assessments.
+### Learning Outcomes
+
+- Understood the purpose of reconnaissance in cybersecurity.
+- Differentiated between passive and active reconnaissance.
+- Learned how OSINT supports information gathering.
+- Explored domain, DNS, WHOIS, and IP-related information.
+- Developed an understanding of how collected information can reveal potential security weaknesses.
 
 ---
 
-##  Module 04 – Ethical Hacking & Vulnerability Assessment
+## Module 04 – Ethical Hacking & Vulnerability Assessment
 
-This module focuses on identifying, analysing, evaluating, and prioritising security vulnerabilities using ethical hacking methodologies.
+### Overview
 
-**Key Topics Covered:**
+This module introduces ethical hacking methodologies and vulnerability assessment techniques used to identify, analyse, evaluate, and prioritise security weaknesses.
+
+It focuses on understanding the ethical hacking lifecycle, discovering assets, evaluating vulnerabilities, assessing risks, and preparing appropriate remediation recommendations.
+
+### Key Topics Covered
+
 - Ethical hacking fundamentals.
 - Ethical hacking lifecycle.
 - Asset discovery.
@@ -184,20 +169,34 @@ This module focuses on identifying, analysing, evaluating, and prioritising secu
 - CVSS (Common Vulnerability Scoring System).
 - Credential testing and password security.
 - Vulnerability prioritisation.
-- Vulnerability scanning vs penetration testing.
+- Vulnerability scanning versus penetration testing.
 - Practical vulnerability assessment lab.
 - Security assessment reporting.
 - Risk classification and remediation planning.
 
-**Learning Outcome:** Understand how to identify vulnerabilities, assess security risks, prioritise weaknesses, and recommend appropriate remediation measures.
+### Learning Outcomes
+
+- Understood the fundamentals and lifecycle of ethical hacking.
+- Learned how assets and vulnerabilities are identified.
+- Explored threat modelling and vulnerability classification.
+- Understood CVE and CVSS.
+- Learned the importance of secure credentials and password practices.
+- Differentiated vulnerability scanning from penetration testing.
+- Developed an understanding of risk prioritisation and remediation.
+- Learned how to document and communicate security assessment findings.
 
 ---
 
-##  Module 05 – Defensive Security & Incident Response
+## Module 05 – Defensive Security & Incident Response
 
-This module focuses on protecting systems, detecting cyber threats, monitoring security activities, and responding to cybersecurity incidents.
+### Overview
 
-**Key Topics Covered:**
+This module focuses on protecting systems and networks, monitoring security activities, detecting potential cyber threats, investigating suspicious behaviour, and responding to cybersecurity incidents.
+
+It introduces defensive security practices, security monitoring technologies, threat detection concepts, and structured incident response procedures used to improve an organisation's security posture.
+
+### Key Topics Covered
+
 - Defensive security fundamentals.
 - CIA Triad and Defence in Depth.
 - Security Operations Center (SOC).
@@ -211,36 +210,90 @@ This module focuses on protecting systems, detecting cyber threats, monitoring s
 - Cyber Kill Chain and Threat Intelligence.
 - Endpoint security and hardening.
 - Firewalls and Access Control Lists (ACLs).
-- IDS and IPS.
+- Intrusion Detection Systems (IDS) and Intrusion Prevention Systems (IPS).
 - Identity and Access Management (IAM).
 - Security incident investigation lab.
 - Incident response playbooks.
 - Security incident reporting and documentation.
 
-**Learning Outcome:** Understand how to monitor systems, investigate suspicious activities, identify security threats, analyse logs, and implement appropriate incident response procedures.
+### Learning Outcomes
+
+- Understood defensive security principles and security operations.
+- Learned how security events, alerts, and incidents are distinguished.
+- Explored security logs, monitoring, and SIEM fundamentals.
+- Developed an understanding of threat detection and IoCs.
+- Learned about common defensive technologies and access controls.
+- Explored structured incident investigation and response procedures.
+- Understood the importance of incident documentation and reporting.
+
+---
+
+## Tools & Technologies
+
+The following tools and technologies are explored throughout the learning modules:
+
+| Tool / Technology | Purpose |
+|---|---|
+| Ubuntu Linux | Linux command-line and system administration environment |
+| Terminal | Executing commands and managing the system |
+| Nmap | Network discovery and port scanning |
+| Wireshark | Network traffic capture and packet analysis |
+| Burp Suite | Web application security testing |
+| OWASP ZAP | Web application vulnerability assessment |
+| OWASP Juice Shop | Intentionally vulnerable web application for security practice |
+| Greenbone/OpenVAS | Vulnerability scanning and assessment |
+| UFW | Linux firewall management |
+| Git | Version control |
+| GitHub | Source code and learning documentation management |
 
 ---
 
 ## Skills & Knowledge Developed
 
+Through these modules and practical exercises, I am developing knowledge and practical familiarity in:
+
+- Linux Fundamentals and System Administration
 - Cybersecurity Fundamentals
 - Reconnaissance and Information Gathering
+- OSINT Techniques
+- Network Scanning and Enumeration
+- Network Traffic and Packet Analysis
+- Web Application Security Testing
 - Ethical Hacking Methodologies
 - Vulnerability Identification and Assessment
-- Security Risk Analysis
-- Defensive Security
+- Security Risk Analysis and Prioritisation
+- Defensive Security Principles
 - Security Monitoring and Log Analysis
-- SIEM and Threat Detection
+- SIEM Fundamentals and Threat Detection
 - Incident Investigation and Response
-- Security Documentation and Reporting
-
-## Overall Learning Objective
-
-Develop practical cybersecurity knowledge by understanding how security information is gathered, vulnerabilities are identified, risks are assessed, and security incidents are detected and handled.
-
-**Repository Purpose:** To maintain organised cybersecurity learning notes, practical exercises, command references, and documentation for future learning and revision.
+- Security Auditing and Documentation
+- Technical Reporting and GitHub Version Control
 
 ---
 
-*Documentation maintained as part of cybersecurity training and hands-on learning.*
+## Security and Ethical Usage
 
+Cybersecurity knowledge and tools must be used responsibly and ethically.
+
+- Perform scans and security tests only on systems you own or have explicit permission to assess.
+- Use intentionally vulnerable applications and controlled labs for practical exercises.
+- Do not access, modify, disrupt, or exploit unauthorised systems.
+- Avoid collecting, exposing, or sharing sensitive information.
+- Follow responsible disclosure practices when reporting vulnerabilities.
+- Comply with applicable laws, policies, and security guidelines.
+
+---
+
+## Overall Learning Objective
+
+The overall objective of this repository is to build a strong foundation in cybersecurity by understanding how systems and networks operate, how information is gathered, how vulnerabilities are identified and assessed, and how security threats are detected and handled.
+
+Through structured learning modules and hands-on practice, this repository supports the development of technical knowledge, practical problem-solving skills, responsible security practices, and professional documentation habits.
+
+---
+
+## Repository Purpose
+
+This repository serves as a central record of my cybersecurity learning journey. It contains organised module notes, practical exercises, command references, security tool documentation, and important concepts for future learning and revision.
+
+**Documentation is maintained as part of ongoing cybersecurity training and hands-on learning.**
