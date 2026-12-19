@@ -150,3 +150,95 @@ This repository serves as a record of my learning progress and a foundation for 
 
 ---
 
+## Module 03 – Reconnaissance & Information Gathering
+
+This module focuses on understanding reconnaissance techniques used to collect information about target systems, networks, and organisations during the initial stages of security assessment.
+
+**Key Topics Covered:**
+- Introduction to reconnaissance.
+- Passive and active reconnaissance.
+- Information gathering techniques.
+- OSINT (Open-Source Intelligence).
+- Domain and DNS information gathering.
+- WHOIS lookup.
+- IP address and network information.
+- Subdomain discovery.
+- Identifying publicly available information.
+- Reconnaissance tools and techniques.
+
+**Learning Outcome:** Understand how information is collected and analysed to identify potential security weaknesses before conducting further security assessments.
+---
+
+##  Module 04 – Ethical Hacking & Vulnerability Assessment
+
+This module focuses on identifying, analysing, evaluating, and prioritising security vulnerabilities using ethical hacking methodologies.
+
+**Key Topics Covered:**
+- Ethical hacking fundamentals.
+- Ethical hacking lifecycle.
+- Asset discovery.
+- Vulnerability assessment.
+- Threat modelling.
+- CVE (Common Vulnerabilities and Exposures).
+- CVSS (Common Vulnerability Scoring System).
+- Credential testing and password security.
+- Vulnerability prioritisation.
+- Vulnerability scanning vs penetration testing.
+- Practical vulnerability assessment lab.
+- Security assessment reporting.
+- Risk classification and remediation planning.
+
+**Learning Outcome:** Understand how to identify vulnerabilities, assess security risks, prioritise weaknesses, and recommend appropriate remediation measures.
+---
+
+##  Module 05 – Defensive Security & Incident Response
+
+This module focuses on protecting systems, detecting cyber threats, monitoring security activities, and responding to cybersecurity incidents.
+
+**Key Topics Covered:**
+- Defensive security fundamentals.
+- CIA Triad and Defence in Depth.
+- Security Operations Center (SOC).
+- Security events, alerts, incidents, and breaches.
+- Incident Response Lifecycle (NIST and SANS).
+- Security logs and monitoring.
+- SIEM fundamentals.
+- Event correlation.
+- Threat detection and Indicators of Compromise (IoCs).
+- MITRE ATT&CK Framework.
+- Cyber Kill Chain and Threat Intelligence.
+- Endpoint security and hardening.
+- Firewalls and Access Control Lists (ACLs).
+- IDS and IPS.
+- Identity and Access Management (IAM).
+- Security incident investigation lab.
+- Incident response playbooks.
+- Security incident reporting and documentation.
+
+**Learning Outcome:** Understand how to monitor systems, investigate suspicious activities, identify security threats, analyse logs, and implement appropriate incident response procedures.
+
+---
+
+## Skills & Knowledge Developed
+
+- Cybersecurity Fundamentals
+- Reconnaissance and Information Gathering
+- Ethical Hacking Methodologies
+- Vulnerability Identification and Assessment
+- Security Risk Analysis
+- Defensive Security
+- Security Monitoring and Log Analysis
+- SIEM and Threat Detection
+- Incident Investigation and Response
+- Security Documentation and Reporting
+
+## Overall Learning Objective
+
+Develop practical cybersecurity knowledge by understanding how security information is gathered, vulnerabilities are identified, risks are assessed, and security incidents are detected and handled.
+
+**Repository Purpose:** To maintain organised cybersecurity learning notes, practical exercises, command references, and documentation for future learning and revision.
+
+---
+
+*Documentation maintained as part of cybersecurity training and hands-on learning.*
+
