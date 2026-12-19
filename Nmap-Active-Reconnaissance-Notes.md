@@ -551,3 +551,389 @@ The exercises demonstrated how open ports and running services can be identified
 
 The practical established a foundation for further cybersecurity activities, including network traffic analysis, vulnerability assessment and web application security testing.
 
+-------------------------------------------------------------------------------------
+
+Step-by-Step Execution
+
+## Step 1: Navigate to the Cybersecurity Directory
+
+### Command
+```bash
+cd ~/Cybersecurity
+```
+
+### Execution
+Moves into the main Cybersecurity project directory.
+
+### Output
+```text
+shravani@ubuntu:~/Cybersecurity$
+```
+
+## Step 2: Create the Practical 04 Folder
+
+### Command
+```bash
+mkdir -p Nmap/Practical-04
+```
+
+### Execution
+Creates the Nmap folder and its Practical-04 subfolder.
+
+### Explanation
+- `mkdir` creates a directory.
+- `-p` creates parent directories if they do not exist.
+
+## Step 3: Navigate to the Practical Folder
+
+### Command
+```bash
+cd Nmap/Practical-04
+```
+
+### Execution
+Moves into the Practical-04 directory.
+
+## Step 4: Update Ubuntu Packages
+
+### Command
+```bash
+sudo apt update
+```
+
+### Execution
+Refreshes the package information from Ubuntu repositories.
+
+### Explanation
+- `sudo` runs the command with administrator privileges.
+- `apt` is Ubuntu's package manager.
+- `update` refreshes available package information.
+
+### Expected Output
+Ubuntu displays package information and repository update status.
+
+## Step 5: Install Nmap
+
+### Command
+```bash
+sudo apt install nmap
+```
+
+### Execution
+Installs the Nmap network scanning tool.
+
+### Explanation
+Nmap is used to discover hosts, identify open ports, and detect services running on network systems.
+
+### Expected Output
+Ubuntu downloads and installs Nmap and its required dependencies.
+
+## Step 6: Verify Nmap Installation
+
+### Command
+```bash
+nmap --version
+```
+
+### Execution
+Displays the installed Nmap version.
+
+### Expected Output
+```text
+Nmap version ...
+```
+
+The version number may differ depending on the installed package.
+
+## Step 7: Display Nmap Help
+
+### Command
+```bash
+nmap --help
+```
+
+### Execution
+Displays available Nmap commands, options, and scanning techniques.
+
+### Explanation
+This command helps understand the different options supported by Nmap.
+
+## Step 8: Scan the Localhost
+
+### Command
+```bash
+nmap localhost
+```
+
+### Execution
+Scans the local Ubuntu machine for commonly scanned TCP ports.
+
+### Explanation
+- `localhost` refers to the current computer.
+- Nmap checks the selected ports and reports their states.
+
+### Expected Output
+```text
+Starting Nmap ...
+Nmap scan report for localhost
+Host is up.
+PORT     STATE    SERVICE
+...
+Nmap done
+```
+
+Actual port results may vary depending on the services running on the system.
+
+## Step 9: Perform Host Discovery
+
+### Command
+```bash
+nmap -sn 127.0.0.1
+```
+
+### Execution
+Checks whether the local host is reachable without performing a port scan.
+
+### Explanation
+- `-sn` performs host discovery only.
+- `127.0.0.1` is the loopback IP address of the local machine.
+
+### Expected Output
+```text
+Nmap scan report for localhost
+Host is up.
+```
+
+## Step 10: Scan a Specific Port
+
+### Command
+```bash
+nmap -p 80 scanme.nmap.org
+```
+
+### Execution
+Checks port 80 on Nmap's authorized testing server.
+
+### Explanation
+- `-p` specifies the port to scan.
+- `80` is commonly used for HTTP communication.
+- `scanme.nmap.org` is a host provided by the Nmap project for testing.
+
+### Expected Output
+Nmap displays the target's status and the state of port 80, if it can determine it.
+
+## Step 11: Scan Multiple Ports
+
+### Command
+```bash
+nmap -p 22,80,443 scanme.nmap.org
+```
+
+### Execution
+Scans ports 22, 80, and 443.
+
+### Explanation
+- `22` – commonly used for SSH.
+- `80` – commonly used for HTTP.
+- `443` – commonly used for HTTPS.
+
+### Expected Output
+Nmap displays the state and commonly associated service for each scanned port.
+
+## Step 12: Scan a Range of Ports
+
+### Command
+```bash
+nmap -p 1-100 scanme.nmap.org
+```
+
+### Execution
+Scans TCP ports from 1 to 100.
+
+### Explanation
+The `-p 1-100` option specifies a range of ports instead of scanning only one port.
+
+### Expected Output
+Nmap displays the ports it identifies as open, closed, or filtered.
+
+## Step 13: Perform Service Version Detection
+
+### Command
+```bash
+nmap -sV scanme.nmap.org
+```
+
+### Execution
+Attempts to identify services and their versions on detected open ports.
+
+### Explanation
+- `-sV` enables service and version detection.
+- Nmap sends additional probes to identify the services running on open ports.
+
+### Expected Output
+The output may include:
+- Port number
+- Port state
+- Service name
+- Detected service version, if available
+
+## Step 14: Perform Operating System Detection
+
+### Command
+```bash
+sudo nmap -O 127.0.0.1
+```
+
+### Execution
+Attempts to identify the operating system of the local machine.
+
+### Explanation
+- `sudo` provides the privileges required for this scan.
+- `-O` enables operating system detection.
+- `127.0.0.1` specifies the local machine.
+
+### Expected Output
+Nmap may display an operating system guess or report that it could not identify the operating system.
+
+## Step 15: Create a Reports Folder
+
+### Command
+```bash
+mkdir -p Reports
+```
+
+### Execution
+Creates a directory to store Nmap scan results.
+
+### Explanation
+The `Reports` directory keeps scan output organized for documentation and later analysis.
+
+## Step 16: Save a Basic Scan Result
+
+### Command
+```bash
+nmap scanme.nmap.org -oN Reports/basic-scan.txt
+```
+
+### Execution
+Performs a basic scan and saves the output in a text file.
+
+### Explanation
+- `-oN` saves output in normal readable format.
+- `Reports/basic-scan.txt` is the destination file.
+
+## Step 17: Save Service Detection Results
+
+### Command
+```bash
+nmap -sV scanme.nmap.org -oN Reports/service-scan.txt
+```
+
+### Execution
+Performs service version detection and saves the result.
+
+### Explanation
+The output is stored in `service-scan.txt` for future reference.
+
+## Step 18: Save Scan Results in XML Format
+
+### Command
+```bash
+nmap scanme.nmap.org -oX Reports/scan-results.xml
+```
+
+### Execution
+Saves the scan results in XML format.
+
+### Explanation
+- `-oX` exports the scan output as XML.
+- XML output can be used by other tools for processing and analysis.
+
+## Step 19: Verify Report Files
+
+### Command
+```bash
+ls -l Reports
+```
+
+### Execution
+Displays the files created inside the Reports directory.
+
+### Expected Output
+```text
+basic-scan.txt
+service-scan.txt
+scan-results.xml
+```
+
+The files appear only after their corresponding scan commands complete successfully.
+
+## Step 20: View the Saved Scan Results
+
+### Command
+```bash
+cat Reports/basic-scan.txt
+```
+
+### Execution
+Displays the saved basic scan report in the terminal.
+
+### Command
+```bash
+cat Reports/service-scan.txt
+```
+
+### Execution
+Displays the saved service detection report.
+
+### Command
+```bash
+cat Reports/scan-results.xml
+```
+
+### Execution
+Displays the XML scan results.
+
+## Step 21: Verify the Final Folder Structure
+
+### Command
+```bash
+find . -maxdepth 2 -type f
+```
+
+### Execution
+Lists the files created inside the Practical-04 folder and its Reports directory.
+
+### Expected Structure
+```text
+Practical-04/
+├── Reports/
+│   ├── basic-scan.txt
+│   ├── service-scan.txt
+│   └── scan-results.xml
+└── Nmap-Active-Reconnaissance-Notes.md
+```
+
+## Step 22: Save the Practical Notes
+
+### Command
+```bash
+nano Nmap-Active-Reconnaissance-Notes.md
+```
+
+### Execution
+Opens the Nano text editor to create or edit the practical notes.
+
+Paste the practical execution notes into the file.
+
+### Save and Exit
+- Press `Ctrl + O` to save.
+- Press `Enter` to confirm.
+- Press `Ctrl + X` to exit.
+
+## Conclusion
+
+In this practical, Nmap was installed and used for active network reconnaissance. The execution covered host discovery, port scanning, service version detection, operating system detection, and saving scan results in text and XML formats.
+
+**Security Note:** Perform scans only on systems you own or have explicit permission to test. Use `scanme.nmap.org` as the authorized practice target.
+
